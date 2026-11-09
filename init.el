@@ -673,7 +673,7 @@
   :ensure t
   :custom
   (org-modern-star 'replace)
-  (org-modern-replace-stars '("◉" "○" "◈" "◇" "•"))
+  (org-modern-replace-stars '("•" "•" "•"))
   (org-modern-checkbox nil)
   (org-modern-list '((?- . "›") (?+ . "»") (?* . "»»")))
   :hook

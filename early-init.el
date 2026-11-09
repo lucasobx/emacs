@@ -59,6 +59,7 @@
 (setq default-frame-alist
       '((horizontal-scroll-bars . nil)
         (vertical-scroll-bars . nil)
+        (alpha-background . 87)
         (menu-bar-lines . 0)
         (tool-bar-lines . 0)
         (right-fringe . 4)

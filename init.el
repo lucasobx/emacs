@@ -137,7 +137,7 @@
   ;; faces
   (defvar my/font "TX-02")
   (set-face-attribute 'tooltip nil :family my/font :width 'condensed)
-  (set-face-attribute 'default nil :family my/font :width 'condensed :height 110)
+  (set-face-attribute 'default nil :family my/font :width 'condensed :height 120)
   (set-face-attribute 'minibuffer-nonselected nil :background 'unspecified)
 
   ;; misc
@@ -641,7 +641,7 @@
   (org-auto-align-tags nil)
   (org-special-ctrl-a/e t)
   (org-tags-column 0)
-  (org-ellipsis " ∷")
+  (org-ellipsis " ::")
   :hook
   (org-mode . turn-off-auto-fill)
   (org-mode . org-indent-mode)

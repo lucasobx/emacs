@@ -57,7 +57,8 @@
 
 ;; default frame appearance
 (setq default-frame-alist
-      '((horizontal-scroll-bars . nil)
+      '((undecorated . t)
+        (horizontal-scroll-bars . nil)
         (vertical-scroll-bars . nil)
         (alpha-background . 87)
         (menu-bar-lines . 0)

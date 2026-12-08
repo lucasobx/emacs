@@ -318,7 +318,8 @@ Each which-key label is registered under PREFIX + KEY.  DESC t hides it."
   ("r" consult-recent-file "recent files")
   ("g" consult-ripgrep     "find in project")
   ("i" consult-imenu       "find in outline")
-  ("s" isearch-forward     "find in buffer"))
+  ("f" isearch-forward     "find in buffer")
+  ("s" consult-line        "search line"))
 
 (my/bind-prefix "C-w" "window"
   ("w" split-window-below         "new window ↓")

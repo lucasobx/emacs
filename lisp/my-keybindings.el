@@ -19,7 +19,6 @@
 (defvar eglot-mode-map)
 (defvar dired-mode-map)
 (defvar transient-map)
-(defvar org-mode-map)
 
 (declare-function magit-restore-window-configuration "magit-mode")
 (declare-function magit-mode-get-buffers "magit-mode")
@@ -400,13 +399,6 @@ Each which-key label is registered under PREFIX + KEY.  DESC t hides it."
   (my/bind-local eglot-mode-map
     ("C-l n" eglot-rename     "rename symbol")
     ("C-l e" consult-flycheck "list errors")))
-
-(with-eval-after-load 'org
-  (dolist (key '("M-<left>" "M-<right>" "C-S-<up>" "C-S-<down>"))
-    (keymap-unset org-mode-map key t))
-  (my/bind-local org-mode-map
-    ("C-c t"   org-hide-drawers-toggle "toggle drawers")
-    ("C-c C-l" my/org-insert-link      "insert link")))
 
 (with-eval-after-load 'ghostel
   ;; `keymap-set' rejects a slash in the command name of a <remap> key.

@@ -37,7 +37,7 @@
   (display-fill-column-indicator-warning nil)
   (warning-minimum-level :emergency)
   (server-client-instructions nil)
-  (initial-major-mode 'org-mode)
+  (initial-major-mode 'text-mode)
   (ring-bell-function 'ignore)
   (initial-scratch-message "")
   (inhibit-startup-message t)
@@ -137,7 +137,7 @@
   ;; faces
   (defvar my/font "TX-02")
   (set-face-attribute 'tooltip nil :family my/font :width 'condensed)
-  (set-face-attribute 'default nil :family my/font :width 'condensed :height 120)
+  (set-face-attribute 'default nil :family my/font :width 'condensed :height 110)
   (set-face-attribute 'minibuffer-nonselected nil :background 'unspecified)
 
   ;; misc
@@ -621,63 +621,6 @@
   :config
   ;; prevent multiple-cursors from prompting about devil
   (add-to-list 'mc/cmds-to-run-once 'devil))
-
-;; ===============================================================
-;;; ORG
-
-(use-package org
-  :ensure nil
-  :custom
-  (org-src-content-indentation 2)
-  (org-hide-emphasis-markers t)
-  (org-hide-block-startup t)
-  (org-catch-invisible-edits 'show-and-error)
-  (org-agenda-files '("~/Documents/org"))
-  (org-insert-heading-respect-content t)
-  (org-support-shift-select 'always)
-  (org-cycle-hide-drawer-startup t)
-  (org-return-follows-link t)
-  (org-hide-leading-stars t)
-  (org-auto-align-tags nil)
-  (org-special-ctrl-a/e t)
-  (org-tags-column 0)
-  (org-ellipsis " ::")
-  :hook
-  (org-mode . turn-off-auto-fill)
-  (org-mode . org-indent-mode)
-  (org-mode . hl-line-mode)
-  :config
-  (set-face-attribute 'org-ellipsis nil :underline nil)
-  (defun my/org-insert-link ()
-    "Insert an Org link."
-    (interactive)
-    (if (org-in-regexp org-link-any-re 1)
-        (call-interactively #'org-insert-link)
-      (let ((link (read-string "Link: ")))
-        (unless (org-string-nw-p link)
-          (user-error "Empty link"))
-        (org-insert-link nil link
-                         (read-string "Description: "
-                                      (and (use-region-p)
-                                           (buffer-substring-no-properties
-                                            (region-beginning) (region-end)))))))))
-
-(use-package org-appear
-  :vc (:url "https://github.com/awth13/org-appear")
-  :custom
-  (org-appear-autoemphasis t)
-  :hook
-  (org-mode . org-appear-mode))
-
-(use-package org-modern
-  :ensure t
-  :custom
-  (org-modern-star 'replace)
-  (org-modern-replace-stars '("•" "•" "•"))
-  (org-modern-checkbox nil)
-  (org-modern-list '((?- . "›") (?+ . "»") (?* . "»»")))
-  :hook
-  (org-mode . org-modern-mode))
 
 ;; ===============================================================
 ;;; TERMINAL
